@@ -1,0 +1,18 @@
+# Sanal ortam
+.venv/
+
+# Veri kümeleri ve çıktılar (README'deki adımlarla yeniden üretilir)
+data/
+outputs/
+
+# Python önbelleği
+__pycache__/
+*.pyc
+
+# İndirilen arşivler
+*.zip
+*.tar
+*.tar.gz
+
+# Jupyter
+.ipynb_checkpoints/
