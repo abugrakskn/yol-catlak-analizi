@@ -1,0 +1,63 @@
+# Yol Çatlak Analizi
+
+**Klasik Görüntü İşleme ile Yol Yüzeyi Çatlaklarının Tespiti, Türlerinin Sınıflandırılması ve
+Hasar Şiddetinin Ölçülmesi**
+
+YZM209 Sayısal Görüntü İşleme dersi dönem projesi (2026-2027 Güz).
+
+Telefonla çekilmiş bir asfalt görüntüsünden çatlak maskesi, çatlak türü (boyuna, enine,
+timsah sırtı) ve hasar şiddeti skoru üretir. Derin öğrenme ya da eğitim gerektiren bir
+sınıflandırıcı kullanılmaz; tüm adımlar klasik görüntü işleme yöntemleriyle yapılır.
+
+## İşlem hattı
+
+1. **Ön işleme:** gri ton, histogram eşitleme, medyan / Gauss filtre
+2. **Bölütleme:** black-hat, adaptif eşikleme / Otsu, Canny
+3. **Temizleme:** açma, kapama
+4. **Analiz:** iskelet, bağlı bileşenler, yön, kesişim noktaları, Euler sayısı
+5. **Sınıflandırma:** kural tabanlı tür ve hasar şiddeti skoru
+
+Görevlerin planı ve durumu: [ROADMAP.md](ROADMAP.md).
+
+## Kurulum (Windows)
+
+Gerekenler: [Python 3.13](https://www.python.org/downloads/) ve Git.
+
+```powershell
+git clone https://github.com/abugrakskn/yol-catlak-analizi.git
+cd yol-catlak-analizi
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+PowerShell betik çalıştırmayı engellerse sanal ortamı etkinleştirmeden önce bir kez şunu
+çalıştırın:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+## Klasör yapısı
+
+```
+src/yol_catlak/   işlem hattının modülleri
+scripts/          veri hazırlama ve deney betikleri
+notebooks/        denemeler ve görselleştirmeler
+data/             veri kümeleri (repoya girmez)
+outputs/          ara adım görüntüleri ve sonuçlar (repoya girmez)
+```
+
+## Veri
+
+Veri kümeleri lisansları ve boyutları nedeniyle repoya eklenmez. Hepsi `data/` altına indirilir.
+
+| Veri kümesi | Kullanım | Kaynak |
+|-------------|----------|--------|
+| CrackForest (CFD) | Piksel düzeyinde bölütleme değerlendirmesi (H1) | https://github.com/cuilimeng/CrackForest-dataset |
+| RDD2022 (küçük alt küme) | Çatlak türü sınıflandırma (H2), çukur tespiti (H4) | https://github.com/sekilab/RoadDamageDetector |
+| İstanbul test kümesi | Hasar şiddeti saha testi (H3) | Proje kapsamında toplanacak |
+
+Ayrıntılı indirme ve hazırlama adımları ilgili veri görevlerinde eklenecek
+(`data/cfd-hazirlama`, `data/rdd2022-alt-kume`). RDD2022'nin tamamı yaklaşık 13 GB'tır;
+yalnızca seçilen alt küme indirilecektir.
