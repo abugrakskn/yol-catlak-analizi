@@ -58,6 +58,27 @@ Veri kümeleri lisansları ve boyutları nedeniyle repoya eklenmez. Hepsi `data/
 | RDD2022 (küçük alt küme) | Çatlak türü sınıflandırma (H2), çukur tespiti (H4) | https://github.com/sekilab/RoadDamageDetector |
 | İstanbul test kümesi | Hasar şiddeti saha testi (H3) | Proje kapsamında toplanacak |
 
-Ayrıntılı indirme ve hazırlama adımları ilgili veri görevlerinde eklenecek
-(`data/cfd-hazirlama`, `data/rdd2022-alt-kume`). RDD2022'nin tamamı yaklaşık 13 GB'tır;
-yalnızca seçilen alt küme indirilecektir.
+### CrackForest (CFD)
+
+118 etiketli görüntü (480×320). Arşiv yaklaşık 10 MB'tır. Veri yalnızca ticari olmayan
+araştırma amacıyla kullanılabilir.
+
+```powershell
+New-Item -ItemType Directory -Force data\raw
+Invoke-WebRequest https://github.com/cuilimeng/CrackForest-dataset/archive/refs/heads/master.zip -OutFile data\raw\CrackForest-dataset-master.zip
+Expand-Archive data\raw\CrackForest-dataset-master.zip -DestinationPath data\raw
+.\.venv\Scripts\python.exe scripts\cfd_hazirla.py
+```
+
+Betik `.mat` etiketlerini PNG maskeye çevirir (`data/cfd/masks/`, 255 = çatlak). Ayrıca
+görüntüleri sabit tohumla (42) ikiye ayırır:
+
+- `val.txt`: 39 görüntü, parametre ayarı için.
+- `test.txt`: 79 görüntü, yalnızca nihai F1 ölçümü için.
+
+Etiketi olmayan görüntüler (201–208, 301–329) atlanır.
+
+### RDD2022
+
+Hazırlama adımları `data/rdd2022-alt-kume` görevinde eklenecek. Veri kümesinin tamamı
+yaklaşık 13 GB'tır; yalnızca seçilen alt küme indirilecektir.

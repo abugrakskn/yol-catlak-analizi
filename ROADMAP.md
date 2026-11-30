@@ -8,7 +8,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 | # | Branch | Ne yapılacak | Ders | Hedef | Durum |
 |---|--------|--------------|------|-------|-------|
 | 1 | `chore/proje-kurulumu` | Python kurulumu, `.venv`, `requirements.txt`, klasör yapısı, `.gitignore`, README iskeleti | — | — | ✅ |
-| 2 | `data/cfd-hazirlama` | CrackForest'i indirme talimatı, `.mat` etiketlerini PNG maskeye çevirme, doğrulama/test ayrımı, görüntü+maske görselleştirme | ders2 | H1 | ⬜ |
+| 2 | `data/cfd-hazirlama` | CrackForest'i indirme talimatı, `.mat` etiketlerini PNG maskeye çevirme, doğrulama/test ayrımı, görüntü+maske görselleştirme | ders2 | H1 | ✅ |
 
 ## Hafta 1–3 · H1: Bölütleme (CFD'de F1 ≥ 0,60)
 
