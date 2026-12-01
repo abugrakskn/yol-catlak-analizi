@@ -24,7 +24,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 
 | # | Branch | Ne yapılacak | Ders | Durum |
 |---|--------|--------------|------|-------|
-| 8 | `data/rdd2022-alt-kume` | RDD2022'den yalnızca seçilen ülke(ler)i indirme, D00/D10/D20 kutularını kırpma, dengeli ≥ 300 bölge | — | ⬜ |
+| 8 | `data/rdd2022-alt-kume` | RDD2022'den yalnızca seçilen ülke(ler)i indirme, D00/D10/D20 kutularını kırpma, dengeli ≥ 300 bölge | — | ✅ |
 | 9 | `feature/iskelet-analizi` | İnceltme, bağlı bileşenler, uzunluk, baskın yön, uç ve kesişim noktaları, Euler sayısı | ders9, 11 | ⬜ |
 | 10 | `feature/catlak-turu-siniflandirma` | Boyuna / enine / timsah sırtı kuralları ve her kuralın gerekçesi | — | ⬜ |
 | 11 | `eval/siniflandirma-degerlendirme` | Karışıklık matrisi, sınıf bazında doğruluk, yanlış sınıflanan örneklerin analizi | — | ⬜ |

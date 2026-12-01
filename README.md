@@ -100,7 +100,27 @@ görüntüleri sabit tohumla (42) ikiye ayırır:
 
 Etiketi olmayan görüntüler (201–208, 301–329) atlanır.
 
-### RDD2022
+### RDD2022 (yalnızca Czech)
 
-Hazırlama adımları `data/rdd2022-alt-kume` görevinde eklenecek. Veri kümesinin tamamı
-yaklaşık 13 GB'tır; yalnızca seçilen alt küme indirilecektir.
+RDD2022'nin tamamı yaklaşık 13 GB'tır. Projede yalnızca Çek Cumhuriyeti eğitim verisi
+kullanılır: 2.829 görüntü (600×600) ve Pascal VOC kutu etiketleri. Veri CC BY 4.0
+lisanslıdır. Eski ülke bazlı S3 bağlantıları erişime kapalı olduğu için betik figshare'deki
+12,6 GB'lık arşivden HTTP Range istekleriyle yalnızca `Czech.zip`'i (245 MB) indirir.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\rdd2022_indir.py
+.\.venv\Scripts\python.exe scripts\rdd2022_hazirla.py
+```
+
+`rdd2022_hazirla.py` kutuları kırpar (`data/rdd2022/bolgeler/<sinif>/`) ve etiketleri
+`data/rdd2022/bolgeler.csv` dosyasına yazar. Kırpılan bölgelerin sınıf ve küme dağılımı:
+
+| Sınıf (RDD2022 kodu) | Doğrulama | Test |
+|----------------------|-----------|------|
+| boyuna (D00) | 50 | 100 |
+| enine (D10) | 50 | 100 |
+| timsah sırtı (D20) | 50 | 100 |
+| çukur (D40, H4 için) | 40 | 81 |
+
+Kısa kenarı 20 pikselden ya da uzun kenarı 40 pikselden küçük kutular atılır. Çatlak
+sınıflarından sabit tohumla (42) 150'şer kutu seçilir.
