@@ -147,7 +147,7 @@ Veri kümeleri lisansları ve boyutları nedeniyle repoya eklenmez. Hepsi `data/
 |-------------|----------|--------|
 | CrackForest (CFD) | Piksel düzeyinde bölütleme değerlendirmesi (H1) | https://github.com/cuilimeng/CrackForest-dataset |
 | RDD2022 (küçük alt küme) | Çatlak türü sınıflandırma (H2), çukur tespiti (H4) | https://github.com/sekilab/RoadDamageDetector |
-| İstanbul test kümesi | Hasar şiddeti saha testi (H3) | Proje kapsamında toplanacak |
+| İstanbul test kümesi | Hasar şiddeti saha testi (H3) | Proje kapsamında çekiliyor ([rehber](docs/istanbul_test_kumesi.md)) |
 
 ### CrackForest (CFD)
 
@@ -193,3 +193,16 @@ lisanslıdır. Eski ülke bazlı S3 bağlantıları erişime kapalı olduğu iç
 
 Kısa kenarı 20 pikselden ya da uzun kenarı 40 pikselden küçük kutular atılır. Çatlak
 sınıflarından sabit tohumla (42) 150'şer kutu seçilir.
+
+### İstanbul test kümesi
+
+En az 40 telefon fotoğrafı, her biri elle düşük / orta / yüksek olarak etiketlenir. Çekim
+kuralları ve etiketleme rehberi: [docs/istanbul_test_kumesi.md](docs/istanbul_test_kumesi.md).
+Fotoğraflar `data/istanbul/fotograflar/` klasörüne konur, sonra:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\istanbul_hazirla.py
+```
+
+Betik `data/istanbul/etiketler.csv` şablonunu oluşturur. Etiketler doldurulduktan sonra
+tekrar çalıştırıldığında eksik ya da hatalı etiketleri ve düzey dağılımını raporlar.
