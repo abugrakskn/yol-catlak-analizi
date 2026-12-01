@@ -14,7 +14,7 @@ toplam 0-8 arasıdır.
 
 Düzey: toplam 0-2 düşük, 3-5 orta, 6-8 yüksek.
 
-Sınırların gerekçesi (elle etiketli şiddet verisi henüz yok; İstanbul kümesi sonra gelecek):
+Sınırların gerekçesi (elle etiketli şiddet verisi olmadığı için sınırlar elle seçildi):
 - uzunluk 1: görüntüyü bir kez boydan boya geçen tek çatlak. 2,5: birkaç uzun çatlak.
 - yoğunluk: CFD doğrulama görüntülerinde çatlak alanı medyan %1,3 (tek bir çatlak, düşük-orta
   hasar). %3 bunun iki katından fazla: geniş ya da çok sayıda çatlak.

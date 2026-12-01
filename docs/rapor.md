@@ -1,9 +1,6 @@
 # Klasik Görüntü İşleme ile Yol Yüzeyi Çatlaklarının Tespiti, Türlerinin Sınıflandırılması ve Hasar Şiddetinin Ölçülmesi
 
-YZM209 Sayısal Görüntü İşleme, 2026-2027 Güz, dönem projesi raporu (taslak)
-
-> H3 (İstanbul saha testi) sonuçları fotoğraflar etiketlendikten sonra eklenecek. Bu
-> bölümler **[BEKLİYOR]** ile işaretli.
+YZM209 Sayısal Görüntü İşleme, 2026-2027 Güz, dönem projesi raporu
 
 ## Özet
 
@@ -19,8 +16,9 @@ Sonuçların özeti:
   0,60, sağlandı.
 - **H2 (tür sınıflandırma):** RDD2022 Czech test kümesinde 300 bölgede doğruluk 0,607.
   Hedef 0,75, sağlanamadı.
-- **H3 (hasar şiddeti):** saha testi [BEKLİYOR]. Süre ölçütü sağlanıyor: 12 MP'lik bir
-  fotoğraf yaklaşık 90 ms'de işleniyor.
+- **H3 (hasar şiddeti):** süre ölçütü sağlandı; 12 MP'lik bir fotoğraf yaklaşık 90 ms'de
+  işleniyor. Elle etiketli saha testi zaman yetersizliği nedeniyle kapsamdan çıkarıldı, bu
+  yüzden uyum ölçütü ölçülemedi.
 - **H4 (çukur tespiti, ek):** test recall'u 0,667, hedef 0,60. Yanlış alarm oranı 0,350.
 
 ## 1. Giriş
@@ -38,7 +36,6 @@ kurallarla verilmesi ve yalnızca bir etiket değil, bir şiddet skoru da üreti
 |-------------|--------|----------|-------|
 | CrackForest (CFD) [1] | 118 etiketli asfalt fotoğrafı, 480×320, piksel düzeyinde çatlak etiketi | H1 | 39 doğrulama / 79 test (tohum 42) |
 | RDD2022 Czech [2] | 2.829 araç kamerası görüntüsü, 600×600, kutu etiketi | H2, H4 | sınıf başına 1/3 doğrulama, 2/3 test |
-| İstanbul | ≥ 40 telefon fotoğrafı, elle 3 düzeyli şiddet etiketi | H3 | tamamı test [BEKLİYOR] |
 
 **RDD2022 hazırlığı:**
 
@@ -160,7 +157,7 @@ kullanıldı:
 Toplam puana göre düzey: 0–2 düşük, 3–5 orta, 6–8 yüksek.
 
 - **Sınırların seçimi:** sınırlar, ölçülerin CFD ve RDD doğrulama verisindeki dağılımına
-  bakılarak elle seçildi. Elle etiketlenmiş şiddet verisi o sırada yoktu.
+  bakılarak elle seçildi, çünkü elle etiketlenmiş şiddet verisi yok.
 - **Genişliğin dışarıda bırakılması:** çatlak genişliği skora alınmadı, çünkü fotoğrafın
   gerçek ölçeği (mm) bilinmiyor.
 - **Ortak ölçek:** analizden önce görüntü, kısa kenarı 320 px olacak şekilde küçültülür.
@@ -216,9 +213,12 @@ Test karışıklık matrisi (satır = gerçek sınıf, sütun = tahmin):
 Dört bölgede maske boş çıktı. Şans düzeyi %33. Hedef olan %75'e ulaşılamadı. Nedenler
 Bölüm 5.1'de tartışılıyor.
 
-### 4.3 H3: Hasar şiddeti (İstanbul) [BEKLİYOR]
+### 4.3 H3: Hasar şiddeti
 
-Saha testi yapılmadan önce yapılan kontroller:
+Öneri formunda skorun, en az 40 İstanbul fotoğrafının elle verilmiş 3 düzeyli etiketiyle
+karşılaştırılması öngörülmüştü (uyum ≥ %70). Bu saha testi zaman yetersizliği nedeniyle
+kapsamdan çıkarıldı; elle etiketli şiddet verisi olmadığı için uyum ölçütü ölçülemedi.
+Skor, etiket gerektirmeyen şu kontrollerle sınandı:
 
 - **Sentetik şekiller:** kısa çizgi düşük, üç uzun çatlak orta, sık ağ yüksek düzey aldı.
 - **RDD doğrulamada ortalama puan:** boyuna 1,98, enine 2,60, timsah sırtı 4,24. Yapısal
@@ -227,10 +227,10 @@ Saha testi yapılmadan önce yapılan kontroller:
   bir kez elle çizilmiş etiket maskesinden hesaplandı. İki düzey %59 oranında aynı çıktı.
   Farklı çıktığı her durumda fark yalnızca bir düzeydi.
 - **Süre:** 12 MP'lik bir fotoğraf yaklaşık 90 ms'de işleniyor. RDD'nin 2.829 görüntüsünde
-  ortalama süre 16 ms.
+  ortalama süre 16 ms. Süre ölçütü (< 1 sn) sağlandı.
 
-Saha testi sonucu (uyum, karışıklık matrisi, tür puanı olmadan ikincil analiz):
-[BEKLİYOR, `scripts/saha_testi.py`].
+Bu kontroller skorun tutarlı davrandığını gösteriyor, ama insan değerlendirmesiyle ne
+kadar örtüştüğünü göstermiyor. H3 bu yüzden kısmen sağlanmış sayılmalıdır.
 
 ### 4.4 H4: Çukur tespiti (RDD2022 Czech)
 
@@ -266,15 +266,17 @@ bir çatlak da kıvrılıp dallandığı için timsah sırtı kararı gereğinde
 doğrulama görüntülerinin %64'ü timsah sırtı olarak sınıflandı.
 
 Ölçekten bağımsız bir kural (100 px iskelet başına kesişim) denendi ama sorunu çözmedi.
-Şiddet skoru, fotoğraflardan önce belirlendiği haliyle bırakıldı. Saha testinde skor
-ayrıca tür puanı olmadan da hesaplanacak ve iki sonuç birlikte raporlanacak.
+Tür puanını skordan çıkarmak da denendi: CFD'deki düzey dağılımı neredeyse aynı kaldı, ama
+bölütleme hatasına dayanıklılık %59'dan %51'e düştü. Elle etiket olmadan iki seçenekten
+birinin daha iyi olduğu gösterilemediği için skor ilk tasarlandığı haliyle bırakıldı.
 
 ### 5.3 Ölçek ve çekim koşulları
 
 İşlem hattı, asfaltın yukarıdan ve yakından çekildiği fotoğraflar için tasarlandı (CFD
 gibi). RDD'nin araç kamerasıyla çekilmiş geniş sahnelerine uygulanınca araçlar, şerit
-çizgileri ve ufuk da çatlak sanılıyor; 2.829 görüntünün 2.532'si timsah sırtı çıktı. Bu
-nedenle İstanbul fotoğrafları için çekim kuralları yazıldı (`docs/istanbul_test_kumesi.md`).
+çizgileri ve ufuk da çatlak sanılıyor; 2.829 görüntünün 2.532'si timsah sırtı çıktı.
+Hattın doğru kullanımı için fotoğraf, telefon yere paralel tutularak, yaklaşık 1–1,5 m
+yükseklikten ve kadrajda yalnızca asfalt olacak şekilde çekilmelidir.
 
 ### 5.4 Deney kuralından tek sapma
 
@@ -290,6 +292,8 @@ Bunlar proje kapsamı dışında bırakıldı:
 - RDD için daha yüksek çözünürlüklü kırpma ya da görüntü başına uyarlanan bölütleme ölçeği.
 - Şerit çizgisi gibi açık renkli, düz yapıların ayrıca bastırılması.
 - Çukur tespitinde kırpıntı kenarına dayanan bileşenlerin elenmesi.
+- Elle etiketlenmiş bir saha kümesiyle şiddet skorunun insan değerlendirmesiyle
+  karşılaştırılması (öneri formundaki H3 saha testi).
 - Elle ölçülmüş bir kalibrasyon nesnesiyle piksel–mm dönüşümü yapılıp çatlak genişliğinin
   skora katılması.
 
@@ -304,7 +308,8 @@ Darboğaz kuralların kendisinden çok, bu görüntülerde bölütlemenin iskele
 verememesi.
 
 Hasar şiddeti skoru açıklanabilir bir puan tablosuyla üretiliyor ve görüntü başına 0,1
-saniyenin altında çalışıyor. Saha uyumu İstanbul fotoğraflarıyla ölçülecek.
+saniyenin altında çalışıyor. Elle etiketli saha verisi toplanamadığı için skorun insan
+değerlendirmesiyle uyumu ölçülemedi; bu, çalışmanın en önemli eksiği olarak kalıyor.
 
 ## Şekiller
 
@@ -321,7 +326,6 @@ saniyenin altında çalışıyor. Saha uyumu İstanbul fotoğraflarıyla ölçü
 | 9 | Hasar şiddeti örnekleri | `scripts/siddet_incele.py` | `hasar_siddeti/ornekler.png` |
 | 10 | Analiz raporu örneği | `scripts/analiz.py` | `analiz/<ad>_rapor.png` |
 | 11 | H4: çukur tespiti örnekleri | `scripts/cukur_degerlendir.py` | `cukur_tespiti/ornekler.png` |
-| 12 | H3: saha testi [BEKLİYOR] | `scripts/saha_testi.py` | `saha_testi/karisiklik.png`, `hatalar.png` |
 
 ## Kaynaklar
 

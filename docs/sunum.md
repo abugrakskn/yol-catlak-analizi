@@ -1,8 +1,7 @@
 # Sunum taslağı (yaklaşık 10 dakika, 12 slayt)
 
 Her slayt için başlık, içerik ve kullanılacak şekil. Şekil numaraları `docs/rapor.md`
-dosyasındaki "Şekiller" tablosuyla aynıdır. [BEKLİYOR] işaretli yerler H3 sonucu gelince
-doldurulacak.
+dosyasındaki "Şekiller" tablosuyla aynıdır.
 
 ---
 
@@ -20,7 +19,6 @@ doldurulacak.
 **3. Veri**
 - CrackForest: 118 görüntü, piksel etiketi (H1).
 - RDD2022 Czech: 450 çatlak ve 121 çukur bölgesi (H2, H4).
-- İstanbul: ≥ 40 fotoğraf (H3).
 - Doğrulama/test ayrımı: ayar doğrulamada seçildi, test kümesi bir kez ölçüldü.
 - Şekil 6.
 
@@ -64,8 +62,10 @@ doldurulacak.
 **10. Hasar şiddeti ve H3 sonucu**
 - Puan tablosu: uzunluk, yoğunluk, dallanma, tür (0–8 puan).
 - RDD'de ortalama puan: timsah sırtı 4,24, boyuna 1,98.
-- Saha testi: [BEKLİYOR]. Süre 12 MP fotoğrafta ~90 ms (< 1 sn).
-- Şekil 9, 10, 12.
+- Süre 12 MP fotoğrafta ~90 ms (< 1 sn): sağlandı.
+- Elle etiketli saha testi zaman yetersizliği nedeniyle kapsamdan çıkarıldı; uyum ölçütü
+  ölçülemedi. H3 kısmen sağlandı.
+- Şekil 9, 10.
 
 **11. Ek hedef: çukur tespiti (H4)**
 - Koyu bölge → delik doldurma → açma → doluluk ve kontrast ölçütleri.
@@ -74,7 +74,8 @@ doldurulacak.
 - Şekil 11.
 
 **12. Sonuç**
-- H1 sağlandı, H2 sağlanamadı, H3 [BEKLİYOR], H4 sağlandı.
+- H1 sağlandı, H2 sağlanamadı, H3 kısmen sağlandı (süre evet, saha uyumu ölçülemedi), H4 sağlandı.
 - Klasik yöntemler yakından çekilmiş fotoğrafta güçlü; uzaktan çekilmiş görüntülerde
   bölütleme darboğaz oluyor.
-- Olası iyileştirmeler: ölçeğe uyarlanan bölütleme, şerit bastırma, mm kalibrasyonu.
+- Olası iyileştirmeler: ölçeğe uyarlanan bölütleme, şerit bastırma, mm kalibrasyonu,
+  elle etiketli saha kümesiyle şiddet doğrulaması.

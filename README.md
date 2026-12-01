@@ -15,7 +15,7 @@ sınıflandırıcı kullanılmaz; tüm adımlar klasik görüntü işleme yönte
 |-------|-------|-------|-------|
 | H1 Bölütleme (CFD) | F1 ≥ 0,60 | test F1 0,759 (2 px tolerans) | sağlandı |
 | H2 Tür sınıflandırma (RDD2022) | doğruluk ≥ %75, ≥ 300 bölge | test doğruluk 0,607 (300 bölge) | sağlanamadı |
-| H3 Hasar şiddeti (İstanbul) | uyum ≥ %70, < 1 sn | süre ~90 ms; uyum fotoğraflar bekleniyor | bekliyor |
+| H3 Hasar şiddeti | elle etiketle uyum ≥ %70, < 1 sn | süre ~90 ms sağlandı; uyum ölçülmedi (saha testi kapsamdan çıkarıldı) | kısmen |
 | H4 Çukur tespiti (ek) | recall ≥ %60 | test recall 0,667 (yanlış alarm 0,350) | sağlandı |
 
 Rapor taslağı: [docs/rapor.md](docs/rapor.md) · Sunum taslağı: [docs/sunum.md](docs/sunum.md) ·
@@ -123,26 +123,34 @@ sınıfta da medyan 0). Yerine kesişim ve uç sayısı kullanıldı.
 .\.venv\Scripts\python.exe scripts\siniflandirma_degerlendir.py  # test kümesinde ölçüm
 ```
 
-### H3: Hasar şiddeti saha testi (İstanbul)
+### H3: Hasar şiddeti
 
-**Fotoğraflar bekleniyor.** Hedef: en az 40 fotoğrafta elle verilen 3 düzeyli etiketle uyum
-≥ %70 ve görüntü başına süre < 1 sn. Skorun sınırları fotoğraflardan önce belirlendi ve
-saha testinde değiştirilmez. Fotoğraflar etiketlendikten sonra:
+Puan tablosu: uzunluk, yoğunluk ve dallanma 0–2 puan, timsah sırtı türü 1 puan verir;
+toplam 0–2 düşük, 3–5 orta, 6–8 yüksek (bkz. `src/yol_catlak/siddet.py`).
+
+Öneri formundaki saha testi (≥ 40 İstanbul fotoğrafının elle 3 düzeyli etiketlenmesi) zaman
+yetersizliği nedeniyle **kapsamdan çıkarıldı**. Bu yüzden H3'ün "elle etiketle uyum ≥ %70"
+ölçütü ölçülemedi. Süre ölçütü sağlandı. Skor, elle etiket olmadan yapılabilen kontrollerle
+sınandı:
+
+- **Süre:** 12 MP'lik bir fotoğraf yaklaşık 90 ms'de, RDD görüntüleri ortalama 16 ms'de
+  işleniyor (ölçüt < 1 sn).
+- **Sentetik şekiller:** kısa çizgi düşük, üç uzun çatlak orta, sık ağ yüksek.
+- **Tür tutarlılığı (RDD doğrulama):** ortalama puan boyuna 1,98, enine 2,60, timsah sırtı
+  4,24.
+- **Bölütleme hatasına dayanıklılık (CFD doğrulama):** skor tahmin maskesinden ve elle
+  çizilmiş etiket maskesinden hesaplandığında düzeyler %59 oranında aynı çıkıyor; farklı
+  çıktığında fark yalnızca bir düzey.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\saha_testi.py
+.\.venv\Scripts\python.exe scripts\siddet_incele.py
 ```
 
-Betik uyumu, komşu uyumu (en fazla bir düzey fark), karışıklık matrisini ve süreyi
-`outputs/saha_testi/` altına yazar. Süre ölçütü şimdiden sağlanıyor: 12 MP'lik bir fotoğraf
-yaklaşık 90 ms'de işleniyor.
-
-Bilinen risk: tür kuralları RDD kırpıntılarında ayarlandı. Tam görüntüde tek bir çatlak da
-kıvrılıp dallandığı için timsah sırtı kararı gereğinden sık çıkıyor (CFD doğrulamada
-görüntülerin %64'ü). Timsah türü skora 1 puan eklediğinden tek çatlaklı fotoğraflar
-düşükten ortaya kayabilir. Ölçekten bağımsız bir timsah kuralı denendi ama sorunu çözmedi.
-Asıl ölçüt değiştirilmedi. Betik ikincil analiz olarak skoru bir de tür puanı olmadan
-(0–2 düşük, 3–4 orta, 5–6 yüksek) hesaplar ve iki uyumu birlikte raporlar.
+Bilinen sınırlılık: tür kuralları RDD kırpıntılarında ayarlandı. Tam görüntüde tek bir
+çatlak da kıvrılıp dallandığı için timsah sırtı kararı gereğinden sık çıkıyor (CFD
+doğrulamada görüntülerin %64'ü) ve bu, skora 1 puan ekleyebiliyor. Ölçekten bağımsız bir
+timsah kuralı ve tür puanını skordan çıkarmak denendi; elle etiket olmadan ikisinin de daha
+iyi olduğu gösterilemediği için skor değiştirilmedi.
 
 ### H4 (ek hedef): Çukur tespiti (RDD2022 Czech)
 
@@ -193,7 +201,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 src/yol_catlak/   işlem hattının modülleri
 scripts/          veri hazırlama ve deney betikleri
-docs/             rapor ve sunum taslakları, İstanbul çekim rehberi
+docs/             rapor ve sunum taslakları
 notebooks/        denemeler ve görselleştirmeler
 data/             veri kümeleri (repoya girmez)
 outputs/          ara adım görüntüleri ve sonuçlar (repoya girmez)
@@ -207,7 +215,6 @@ Veri kümeleri lisansları ve boyutları nedeniyle repoya eklenmez. Hepsi `data/
 |-------------|----------|--------|
 | CrackForest (CFD) | Piksel düzeyinde bölütleme değerlendirmesi (H1) | https://github.com/cuilimeng/CrackForest-dataset |
 | RDD2022 (küçük alt küme) | Çatlak türü sınıflandırma (H2), çukur tespiti (H4) | https://github.com/sekilab/RoadDamageDetector |
-| İstanbul test kümesi | Hasar şiddeti saha testi (H3) | Proje kapsamında çekiliyor ([rehber](docs/istanbul_test_kumesi.md)) |
 
 ### CrackForest (CFD)
 
@@ -253,16 +260,3 @@ lisanslıdır. Eski ülke bazlı S3 bağlantıları erişime kapalı olduğu iç
 
 Kısa kenarı 20 pikselden ya da uzun kenarı 40 pikselden küçük kutular atılır. Çatlak
 sınıflarından sabit tohumla (42) 150'şer kutu seçilir.
-
-### İstanbul test kümesi
-
-En az 40 telefon fotoğrafı, her biri elle düşük / orta / yüksek olarak etiketlenir. Çekim
-kuralları ve etiketleme rehberi: [docs/istanbul_test_kumesi.md](docs/istanbul_test_kumesi.md).
-Fotoğraflar `data/istanbul/fotograflar/` klasörüne konur, sonra:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\istanbul_hazirla.py
-```
-
-Betik `data/istanbul/etiketler.csv` şablonunu oluşturur. Etiketler doldurulduktan sonra
-tekrar çalıştırıldığında eksik ya da hatalı etiketleri ve düzey dağılımını raporlar.
