@@ -34,7 +34,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 | # | Branch | Ne yapılacak | Ders | Durum |
 |---|--------|--------------|------|-------|
 | 12 | `feature/hasar-siddet-skoru` | Uzunluk, yoğunluk, dallanma ve türden 3 düzeyli (düşük/orta/yüksek) skor | — | ✅ |
-| 13 | `feature/islem-hatti-cli` | Tek komutla görüntü → maske, tür, skor ve görsel rapor; süre ölçümü | — | ⬜ |
+| 13 | `feature/islem-hatti-cli` | Tek komutla görüntü → maske, tür, skor ve görsel rapor; süre ölçümü | — | ✅ |
 | 14 | `data/istanbul-test-kumesi` | ≥ 40 fotoğraf, çekim kuralları, elle 3 düzeyli etiket dosyası (fotoğraflar repoya girmez) | — | ⬜ |
 | 15 | `eval/saha-testi` | Skor–etiket uyumu, işlem süresi, RDD2022 ile karşılaştırma | — | ⬜ |
 
