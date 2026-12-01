@@ -19,6 +19,28 @@ sınıflandırıcı kullanılmaz; tüm adımlar klasik görüntü işleme yönte
 
 Görevlerin planı ve durumu: [ROADMAP.md](ROADMAP.md).
 
+## Sonuçlar
+
+### H1: Çatlak bölütleme (CrackForest)
+
+Parametreler 39 görüntülük doğrulama kümesinde seçildi, ölçüm 79 görüntülük test
+kümesinde yapıldı. Hedef: F1 ≥ 0,60.
+
+| Küme | Tolerans | Precision | Recall | F1 |
+|------|----------|-----------|--------|----|
+| Doğrulama | 2 px | 0,861 | 0,707 | 0,777 |
+| **Test** | **2 px** | **0,849** | **0,686** | **0,759** |
+| Test | 0 px | 0,587 | 0,507 | 0,544 |
+
+Görüntü başına işlem süresi yaklaşık 4 ms (480×320). Seçilen hat: Gauss 7×7 → black-hat
+(elips 15×15) → ortalama + 2,5·std eşiği → kapama 3×3 → gruplamalı bileşen filtresi
+(bkz. `src/yol_catlak/hat.py`). Yeniden üretmek için:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\bolutleme_tara.py         # doğrulamada parametre taraması
+.\.venv\Scripts\python.exe scripts\bolutleme_degerlendir.py  # test kümesinde ölçüm
+```
+
 ## Kurulum (Windows)
 
 Gerekenler: [Python 3.13](https://www.python.org/downloads/) ve Git.
