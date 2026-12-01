@@ -29,6 +29,10 @@ Derin öğrenme, Haar Cascade (ders12) ve MediaPipe (ders13) slaytları **kapsam
 | H3 | Hasar şiddeti skoru + İstanbul test kümesi | ≥ 40 fotoğrafta 3 düzeyli elle etiketle uyum ≥ %70; görüntü başına < 1 sn | 7–8 |
 | H4 | Ek: çukur tespiti | RDD2022 çukur örneklerinde recall ≥ %60 | 9–10 (opsiyonel) |
 
+**Kapsam değişikliği (01.12.2026):** H3'ün İstanbul saha testi (fotoğraf çekme ve elle
+etiketleme) kullanıcının zamanı olmadığı için kapsamdan çıkarıldı. H3'te yalnızca süre
+ölçütü ve etiket gerektirmeyen kontroller raporlanır. Kullanıcıdan fotoğraf isteme.
+
 Özgünlük iddiası: tür kararı **eğitim gerektirmeyen, her biri geometrik bir ölçüye dayanan
 kurallarla** verilir (baskın yön → boyuna/enine; kesişim sayısı + kapalı hücreler / Euler
 sayısı → timsah sırtı) ve yalnızca etiket değil şiddet skoru da üretilir.

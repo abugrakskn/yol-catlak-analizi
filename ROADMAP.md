@@ -1,7 +1,7 @@
 # ROADMAP
 
 Her satır bir görev = bir branch. Branch bitince `git merge --no-ff` ile `main`'e alınır.
-Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
+Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti · ✖ kapsamdan çıkarıldı
 
 ## Hafta 0–1 · Altyapı
 
@@ -35,8 +35,8 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 |---|--------|--------------|------|-------|
 | 12 | `feature/hasar-siddet-skoru` | Uzunluk, yoğunluk, dallanma ve türden 3 düzeyli (düşük/orta/yüksek) skor | — | ✅ |
 | 13 | `feature/islem-hatti-cli` | Tek komutla görüntü → maske, tür, skor ve görsel rapor; süre ölçümü | — | ✅ |
-| 14 | `data/istanbul-test-kumesi` | ≥ 40 fotoğraf, çekim kuralları, elle 3 düzeyli etiket dosyası (fotoğraflar repoya girmez). Rehber ve betik hazır; fotoğraflar kullanıcıdan bekleniyor | — | 🟨 |
-| 15 | `eval/saha-testi` | Skor–etiket uyumu, işlem süresi, RDD2022 ile karşılaştırma. Betik hazır; ölçüm fotoğraflar gelince yapılacak | — | 🟨 |
+| 14 | `data/istanbul-test-kumesi` | ≥ 40 fotoğraf, çekim kuralları, elle 3 düzeyli etiket dosyası. Kapsamdan çıkarıldı (01.12.2026, zaman yetersizliği); rehber ve betik kaldırıldı | — | ✖ |
+| 15 | `eval/saha-testi` | Skor–etiket uyumu, işlem süresi, RDD2022 ile karşılaştırma. Saha testi kapsamdan çıkarıldı; süre ölçümü `feature/islem-hatti-cli`'de yapıldı | — | ✖ |
 
 ## Hafta 9–10 · H4 (opsiyonel): Çukur tespiti (recall ≥ %60)
 
@@ -48,7 +48,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 
 | # | Branch | Ne yapılacak | Durum |
 |---|--------|--------------|-------|
-| 17 | `docs/rapor-ve-sunum` | README'nin son hali, rapor için şekiller ve tablolar, sunum. Taslaklar hazır; H3 sonucu gelince tamamlanacak | 🟨 |
+| 17 | `docs/rapor-ve-sunum` | README'nin son hali, rapor için şekiller ve tablolar, sunum | ✅ |
 
 ## Önerilen sıradan farklar
 
@@ -61,3 +61,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
   çalışmalar genellikle 2 piksel tolerans kullanıyor. Raporda iki sonucu da vereceğiz.
 - **`feature/islem-hatti-cli` eklendi.** H3'teki "< 1 sn/görüntü" ölçütü ve saha testi için
   tüm adımları tek komutta çalıştıran bir giriş noktası gerekiyor.
+- **Saha testi kapsamdan çıkarıldı (01.12.2026).** İstanbul fotoğraflarını çekip elle
+  etiketlemeye zaman kalmadığı için 14. ve 15. görevler çıkarıldı. H3'ün süre ölçütü
+  sağlandı; elle etiketle uyum ölçütü ölçülemedi. Şiddet skoru, etiket gerektirmeyen
+  kontrollerle sınandı (`scripts/siddet_incele.py`).

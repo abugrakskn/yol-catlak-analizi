@@ -1,6 +1,6 @@
 """Hasar şiddeti skorunu sınar ve doğrulama verisinde nasıl dağıldığını gösterir.
 
-Elle etiketlenmiş şiddet verisi henüz yok (İstanbul kümesi, görev 14). Bu yüzden üç kontrol
+Elle etiketlenmiş şiddet verisi yok (saha testi kapsamdan çıkarıldı). Bu yüzden üç kontrol
 yapılır:
 1. Sentetik şekiller: kısa ince çizgi -> düşük, birkaç uzun çatlak -> orta, ağ -> yüksek.
 2. CFD doğrulama: skor hem tahmin edilen maskeden hem elle çizilmiş etiket maskesinden
