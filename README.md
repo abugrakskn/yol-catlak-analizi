@@ -19,6 +19,27 @@ sınıflandırıcı kullanılmaz; tüm adımlar klasik görüntü işleme yönte
 
 Görevlerin planı ve durumu: [ROADMAP.md](ROADMAP.md).
 
+## Kullanım
+
+Tek bir fotoğrafı ya da bir klasörü analiz etmek için:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\analiz.py foto.jpg
+.\.venv\Scripts\python.exe scripts\analiz.py fotograflar\ --cikti outputs\analiz
+```
+
+Her görüntü için `<ad>_rapor.png` (görüntü, maske, iskelet, tür ve şiddet) ve tüm görüntüler
+için `sonuclar.csv` üretilir. Görüntü önce kısa kenarı 320 px olacak şekilde küçültülür,
+çünkü parametreler bu ölçekte seçildi. Süre görüntü başına yaklaşık 15–30 ms; 12 MP'lik bir
+telefon fotoğrafı yaklaşık 90 ms'de işlenir.
+
+Hat, asfaltın **yukarıdan ve yakından** çekildiği fotoğraflar için tasarlandı (CrackForest
+gibi). Araç kamerasıyla çekilmiş geniş yol sahnelerinde araçlar, şerit çizgileri ve ufuk da
+çatlak sanılır.
+
+Hasar şiddeti puan tablosu (bkz. `src/yol_catlak/siddet.py`): uzunluk, yoğunluk ve dallanma
+0–2 puan, timsah sırtı türü 1 puan verir. Toplam 0–2 düşük, 3–5 orta, 6–8 yüksek.
+
 ## Sonuçlar
 
 ### H1: Çatlak bölütleme (CrackForest)
