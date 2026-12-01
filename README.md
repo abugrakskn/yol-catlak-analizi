@@ -110,6 +110,20 @@ sınıfta da medyan 0). Yerine kesişim ve uç sayısı kullanıldı.
 .\.venv\Scripts\python.exe scripts\siniflandirma_degerlendir.py  # test kümesinde ölçüm
 ```
 
+### H3: Hasar şiddeti saha testi (İstanbul)
+
+**Fotoğraflar bekleniyor.** Hedef: en az 40 fotoğrafta elle verilen 3 düzeyli etiketle uyum
+≥ %70 ve görüntü başına süre < 1 sn. Skorun sınırları fotoğraflardan önce belirlendi ve
+saha testinde değiştirilmez. Fotoğraflar etiketlendikten sonra:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\saha_testi.py
+```
+
+Betik uyumu, komşu uyumu (en fazla bir düzey fark), karışıklık matrisini ve süreyi
+`outputs/saha_testi/` altına yazar. Süre ölçütü şimdiden sağlanıyor: 12 MP'lik bir fotoğraf
+yaklaşık 90 ms'de işleniyor.
+
 ## Kurulum (Windows)
 
 Gerekenler: [Python 3.13](https://www.python.org/downloads/) ve Git.
