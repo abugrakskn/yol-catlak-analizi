@@ -48,7 +48,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 
 | # | Branch | Ne yapılacak | Durum |
 |---|--------|--------------|-------|
-| 17 | `docs/rapor-ve-sunum` | README'nin son hali, rapor için şekiller ve tablolar, sunum | ⬜ |
+| 17 | `docs/rapor-ve-sunum` | README'nin son hali, rapor için şekiller ve tablolar, sunum. Taslaklar hazır; H3 sonucu gelince tamamlanacak | 🟨 |
 
 ## Önerilen sıradan farklar
 

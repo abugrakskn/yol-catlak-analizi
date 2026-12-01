@@ -9,15 +9,28 @@ Telefonla çekilmiş bir asfalt görüntüsünden çatlak maskesi, çatlak tür�
 timsah sırtı) ve hasar şiddeti skoru üretir. Derin öğrenme ya da eğitim gerektiren bir
 sınıflandırıcı kullanılmaz; tüm adımlar klasik görüntü işleme yöntemleriyle yapılır.
 
+## Sonuç özeti
+
+| Hedef | Ölçüt | Sonuç | Durum |
+|-------|-------|-------|-------|
+| H1 Bölütleme (CFD) | F1 ≥ 0,60 | test F1 0,759 (2 px tolerans) | sağlandı |
+| H2 Tür sınıflandırma (RDD2022) | doğruluk ≥ %75, ≥ 300 bölge | test doğruluk 0,607 (300 bölge) | sağlanamadı |
+| H3 Hasar şiddeti (İstanbul) | uyum ≥ %70, < 1 sn | süre ~90 ms; uyum fotoğraflar bekleniyor | bekliyor |
+| H4 Çukur tespiti (ek) | recall ≥ %60 | test recall 0,667 (yanlış alarm 0,350) | sağlandı |
+
+Rapor taslağı: [docs/rapor.md](docs/rapor.md) · Sunum taslağı: [docs/sunum.md](docs/sunum.md) ·
+Görevler: [ROADMAP.md](ROADMAP.md)
+
 ## İşlem hattı
 
-1. **Ön işleme:** gri ton, histogram eşitleme, medyan / Gauss filtre
-2. **Bölütleme:** black-hat, adaptif eşikleme / Otsu, Canny
-3. **Temizleme:** açma, kapama
-4. **Analiz:** iskelet, bağlı bileşenler, yön, kesişim noktaları, Euler sayısı
-5. **Sınıflandırma:** kural tabanlı tür ve hasar şiddeti skoru
-
-Görevlerin planı ve durumu: [ROADMAP.md](ROADMAP.md).
+1. **Ön işleme:** gri ton, Gauss 7×7 (histogram eşitleme denendi, kontrastı düşürdü)
+2. **Bölütleme:** black-hat (elips 15) + ortalama + 2,5·std eşiği (Otsu, adaptif eşik ve
+   Canny karşılaştırıldı)
+3. **Temizleme:** kapama, gruplamalı bağlı bileşen filtresi
+4. **Analiz:** delik doldurma, iskelet, uç ve kesişim noktaları, uzunluk, baskın doğrultu,
+   yön tutarlılığı, Euler sayısı
+5. **Sınıflandırma:** kural tabanlı tür ve 3 düzeyli hasar şiddeti skoru
+6. **Ek:** çukur tespiti (koyu bölge, delik doldurma, açma, doluluk)
 
 ## Kullanım
 
@@ -180,6 +193,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 src/yol_catlak/   işlem hattının modülleri
 scripts/          veri hazırlama ve deney betikleri
+docs/             rapor ve sunum taslakları, İstanbul çekim rehberi
 notebooks/        denemeler ve görselleştirmeler
 data/             veri kümeleri (repoya girmez)
 outputs/          ara adım görüntüleri ve sonuçlar (repoya girmez)
