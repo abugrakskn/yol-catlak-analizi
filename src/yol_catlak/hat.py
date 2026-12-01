@@ -23,6 +23,26 @@ PARAMETRELER = {
 }
 
 
+# RDD2022 kırpıntıları için ölçek ayarı. Bu fotoğraflar araçtan, uzaktan çekildiği için
+# çatlaklar CFD'dekinden çok daha ince (1-3 px) ve görüntüler bulanık. CFD ayarlarıyla
+# 150 doğrulama bölgesinin 41'inde maske boş çıkıyordu. Değişiklikler:
+# - Gauss 3x3: 7x7 filtre ince çatlakları siliyordu
+# - black-hat SE 9: daha ince yapıları vurgular, geniş gölge ve lekeleri daha az alır
+# - eşik ort + 2,0*std: küçük kırpıntıda tek bir koyu kenar std'yi büyütüp silik
+#   çatlakları eşiğin altında bırakıyordu
+# - bileşen filtresi daha küçük (15 px): kırpıntılar CFD görüntülerinden küçük
+# Seçim RDD doğrulama kümesinde tür doğruluğuna göre yapıldı (scripts/siniflandirma_tara.py).
+RDD_PARAMETRELER = {
+    **PARAMETRELER,
+    "filtre_k": 3,
+    "se": 9,
+    "kat": 2.0,
+    "min_alan": 15,
+    "min_uzunluk": 15,
+    "grup_k": 5,
+}
+
+
 def catlak_maskesi(img: np.ndarray, p: dict = PARAMETRELER) -> np.ndarray:
     """BGR (ya da gri) görüntüden bool çatlak maskesi üretir (True = çatlak)."""
     gri = on_isle(img, esitle=False, filtre=p["filtre"], k=p["filtre_k"])
