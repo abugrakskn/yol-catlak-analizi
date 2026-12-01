@@ -124,6 +124,13 @@ Betik uyumu, komşu uyumu (en fazla bir düzey fark), karışıklık matrisini v
 `outputs/saha_testi/` altına yazar. Süre ölçütü şimdiden sağlanıyor: 12 MP'lik bir fotoğraf
 yaklaşık 90 ms'de işleniyor.
 
+Bilinen risk: tür kuralları RDD kırpıntılarında ayarlandı. Tam görüntüde tek bir çatlak da
+kıvrılıp dallandığı için timsah sırtı kararı gereğinden sık çıkıyor (CFD doğrulamada
+görüntülerin %64'ü). Timsah türü skora 1 puan eklediğinden tek çatlaklı fotoğraflar
+düşükten ortaya kayabilir. Ölçekten bağımsız bir timsah kuralı denendi ama sorunu çözmedi.
+Asıl ölçüt değiştirilmedi. Betik ikincil analiz olarak skoru bir de tür puanı olmadan
+(0–2 düşük, 3–4 orta, 5–6 yüksek) hesaplar ve iki uyumu birlikte raporlar.
+
 ## Kurulum (Windows)
 
 Gerekenler: [Python 3.13](https://www.python.org/downloads/) ve Git.

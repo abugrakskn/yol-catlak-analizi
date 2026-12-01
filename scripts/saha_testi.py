@@ -13,6 +13,12 @@ değiştirilmez. Bu yüzden kümenin tamamı test kümesidir.
 - süre: dosyayı okuma + analiz (görüntü başına)
 - etiket dosyasında tür sütunu doluysa tür doğruluğu da yazılır
 
+İkincil analiz (asıl ölçüt değildir): skor bir de tür puanı olmadan hesaplanır. Tam görüntüde
+tür kuralı timsah sırtını gereğinden sık veriyor (kurallar RDD kırpıntılarında ayarlandı).
+Tür puanı aynı zamanda dallanma puanının ölçtüğü ağ yapısını ikinci kez sayıyor. Tür puanı
+çıkınca toplam 0-6 olur; düzey sınırları fotoğraflardan önce, CFD doğrulamadaki dağılıma
+bakılarak seçildi: 0-2 düşük, 3-4 orta, 5-6 yüksek.
+
 Kullanım:
     .\\.venv\\Scripts\\python.exe scripts\\saha_testi.py
     .\\.venv\\Scripts\\python.exe scripts\\saha_testi.py --kok baska\\klasor   # fotograflar/ + etiketler.csv
@@ -48,6 +54,13 @@ from yol_catlak.analiz import analiz_et
 DUZEY = ("düşük", "orta", "yüksek")
 EN_AZ = 40
 SURE_SINIRI_MS = 1000
+TURSUZ_DUZEYLER = ((2, "düşük"), (4, "orta"), (6, "yüksek"))  # tür puanı olmadan, toplam 0-6
+
+
+def tursuz_duzey(k: dict) -> str:
+    """Tür puanı çıkarılmış toplamdan düzey (ikincil analiz)."""
+    toplam = k["toplam"] - k["puan_tur"]
+    return next(ad for ust, ad in TURSUZ_DUZEYLER if toplam <= ust)
 
 
 def main() -> None:
@@ -98,6 +111,16 @@ def main() -> None:
         satirlar.append(f"{g:<8}" + "".join(f"{say[(g, t)]:>8}" for t in DUZEY))
     satirlar += ["", f"süre: ortalama {np.mean(sureler):.1f} ms, en çok {max(sureler):.1f} ms, "
                  f"{SURE_SINIRI_MS} ms altında kalan {sum(s < SURE_SINIRI_MS for s in sureler)}/{n}   hedef < 1 sn"]
+    tursuz = [tursuz_duzey(k) for k in kayitlar]
+    say2 = Counter(zip((k["etiket"] for k in kayitlar), tursuz))
+    satirlar += ["", "ikincil analiz: tür puanı olmadan (0-2 düşük, 3-4 orta, 5-6 yüksek)",
+                 f"uyum: {np.mean([k['etiket'] == t for k, t in zip(kayitlar, tursuz)]):.3f}, "
+                 f"tür puanı alan fotoğraf: {sum(k['puan_tur'] for k in kayitlar)}/{n}",
+                 f"{'':<8}" + "".join(f"{d:>8}" for d in DUZEY)]
+    for g in DUZEY:
+        satirlar.append(f"{g:<8}" + "".join(f"{say2[(g, t)]:>8}" for t in DUZEY))
+    for k, t in zip(kayitlar, tursuz):
+        k["tahmin_tursuz"] = t
     turlu = [k for k in kayitlar if k["etiket_tur"] in ("boyuna", "enine", "timsah")]
     if turlu:
         tur_d = np.mean([k["etiket_tur"] == k["tahmin_tur"] for k in turlu])
