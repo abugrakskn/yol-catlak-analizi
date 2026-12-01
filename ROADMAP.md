@@ -17,7 +17,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 | 3 | `feature/on-isleme` | Gri ton, histogram eşitleme, medyan/Gauss; filtre ve maske boyutu karşılaştırması | ders4, 5, 6, 8 | ✅ |
 | 4 | `eval/bolutleme-metrikleri` | Piksel düzeyinde precision/recall/F1 (toleranslı ve toleranssız) ölçen değerlendirme kodu | — | ✅ |
 | 5 | `feature/catlak-bolutleme` | Black-hat ile koyu ince yapıları vurgulama; Otsu, adaptif eşik ve Canny seçenekleri | ders9, 10, 11 | ✅ |
-| 6 | `feature/morfolojik-temizleme` | Açma, kapama, alan ve uzama ölçütüyle küçük bileşenleri atma | ders11 | ⬜ |
+| 6 | `feature/morfolojik-temizleme` | Açma, kapama, alan ve uzama ölçütüyle küçük bileşenleri atma | ders11 | ✅ |
 | 7 | `eval/bolutleme-degerlendirme` | Doğrulama kümesinde parametre taraması, test kümesinde nihai F1, hata örnekleri | — | ⬜ |
 
 ## Hafta 4–6 · H2: Tür sınıflandırma (≥ 300 bölgede doğruluk ≥ %75)
