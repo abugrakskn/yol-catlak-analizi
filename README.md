@@ -131,6 +131,31 @@ düşükten ortaya kayabilir. Ölçekten bağımsız bir timsah kuralı denendi 
 Asıl ölçüt değiştirilmedi. Betik ikincil analiz olarak skoru bir de tür puanı olmadan
 (0–2 düşük, 3–4 orta, 5–6 yüksek) hesaplar ve iki uyumu birlikte raporlar.
 
+### H4 (ek hedef): Çukur tespiti (RDD2022 Czech)
+
+Koyu bölge eşiği → kapama ve delik doldurma → açma (ince çatlakları siler) → alan, doluluk
+ve çevresine göre koyuluk ölçütüyle bileşen seçimi (bkz. `src/yol_catlak/cukur.py`).
+Negatif örnek olarak çatlak bölgeleri kullanıldı. Eşikler doğrulamada recall − yanlış alarm
+oranı en yüksek olacak şekilde seçildi. Hedef: recall ≥ %60.
+
+| Küme | Recall | Yanlış alarm (çatlak bölgelerinde) | Precision |
+|------|--------|------------------------------------|-----------|
+| Doğrulama | 0,725 (29/40) | 0,300 (45/150) | 0,392 |
+| **Test** | **0,667 (54/81)** | **0,350 (105/300)** | **0,340** |
+
+Recall hedefi sağlandı, ancak yanlış alarm oranı yüksek. Yanlış alarmların çoğu kırpıntı
+kenarına dayanan büyük koyu alanlardan geliyor: araç, gölge, bordür, yolun koyu yarısı.
+
+Dürüstlük notu: test kümesi bir kez, tarama yapılmadan önce elle seçilmiş ön ayarla
+yanlışlıkla ölçüldü (recall 0,494, yanlış alarm 0,227). Yukarıdaki sonuç, ayar yalnızca
+doğrulama kümesine göre seçildikten sonra yapılan ikinci ölçümdür. İki sonuç da
+`scripts/cukur_degerlendir.py` tarafından raporlanır.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\cukur_degerlendir.py --yalniz-tarama  # doğrulamada tarama
+.\.venv\Scripts\python.exe scripts\cukur_degerlendir.py                  # test ölçümü
+```
+
 ## Kurulum (Windows)
 
 Gerekenler: [Python 3.13](https://www.python.org/downloads/) ve Git.
