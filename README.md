@@ -41,6 +41,54 @@ Görüntü başına işlem süresi yaklaşık 4 ms (480×320). Seçilen hat: Gau
 .\.venv\Scripts\python.exe scripts\bolutleme_degerlendir.py  # test kümesinde ölçüm
 ```
 
+### H2: Çatlak türü sınıflandırma (RDD2022 Czech)
+
+Kural tabanlı, eğitimsiz sınıflandırıcı (bkz. `src/yol_catlak/siniflandirma.py`). Kurallar
+sırayla uygulanır:
+
+1. **Timsah sırtı:** (kesişim ≥ 5 veya uç ≥ 40) ve yön tutarlılığı ≤ 0,5
+2. **Enine:** baskın doğrultu yataydan ≤ 20° sapıyor
+3. **Boyuna:** geri kalanlar
+
+Bölütleme ölçeği ve eşikler 150 bölgelik doğrulama kümesinde seçildi. Ölçüm 300 bölgelik
+test kümesinde bir kez yapıldı. Hedef: doğruluk ≥ %75. **Hedefe ulaşılamadı.**
+
+| Küme | Bölge | Doğruluk | %95 güven aralığı |
+|------|-------|----------|-------------------|
+| Doğrulama | 150 | 0,660 | 0,584–0,736 |
+| **Test** | **300** | **0,607** | **0,551–0,662** |
+
+Test karışıklık matrisi (satır = gerçek, sütun = tahmin):
+
+| | boyuna | enine | timsah |
+|---|---|---|---|
+| **boyuna** | 58 | 26 | 14 |
+| **enine** | 20 | 59 | 19 |
+| **timsah** | 16 | 19 | 65 |
+
+Dört test bölgesinde maske boş çıktı ve bunlar yanlış sayıldı. Bölge başına süre ortalama
+3,5 ms. Şans düzeyi %33.
+
+Başlıca hata nedenleri:
+
+- **Parçalı bölütleme:** bulanık kırpıntılarda tek bir çatlak çok sayıda kısa parçaya
+  bölünüyor. Uç sayısı şişiyor ve boyuna ya da enine çatlak timsah sırtı sanılıyor.
+- **Seyrek bölütleme:** silik timsah sırtı ağının yalnızca bir parçası yakalanıyor. Kalan
+  parça düz bir çatlak gibi görünüyor.
+- **Çatlak olmayan yapılar:** şerit çizgisi, yaya geçidi, bordür ve kaput kenarı
+  bölütlemeye giriyor ve baskın doğrultuyu belirliyor.
+- **Perspektif ve etiket belirsizliği:** yolun kenarındaki boyuna çatlaklar görüntüde
+  yataya yakın görünüyor. Bazı kutularda birden çok tür bir arada bulunuyor.
+
+Öneri formunda timsah sırtı için Euler sayısı ve kapalı hücre ölçütü öngörülmüştü. Bu
+çözünürlükte bölütleme hücreleri kapatamadığı için ölçüt kullanılamadı (hücre sayısı üç
+sınıfta da medyan 0). Yerine kesişim ve uç sayısı kullanıldı.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\siniflandirma_tara.py         # doğrulamada ayar taraması
+.\.venv\Scripts\python.exe scripts\siniflandirma_degerlendir.py  # test kümesinde ölçüm
+```
+
 ## Kurulum (Windows)
 
 Gerekenler: [Python 3.13](https://www.python.org/downloads/) ve Git.

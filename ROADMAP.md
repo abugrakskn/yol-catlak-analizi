@@ -27,7 +27,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 | 8 | `data/rdd2022-alt-kume` | RDD2022'den yalnızca seçilen ülke(ler)i indirme, D00/D10/D20 kutularını kırpma, dengeli ≥ 300 bölge | — | ✅ |
 | 9 | `feature/iskelet-analizi` | İnceltme, bağlı bileşenler, uzunluk, baskın yön, uç ve kesişim noktaları, Euler sayısı | ders9, 11 | ✅ |
 | 10 | `feature/catlak-turu-siniflandirma` | RDD kırpıntıları için bölütleme ölçeğinin (filtre, SE, eşik) doğrulamada ayarlanması; boyuna / enine / timsah sırtı kuralları ve her kuralın gerekçesi | ders10, 11 | ✅ |
-| 11 | `eval/siniflandirma-degerlendirme` | Karışıklık matrisi, sınıf bazında doğruluk, yanlış sınıflanan örneklerin analizi | — | ⬜ |
+| 11 | `eval/siniflandirma-degerlendirme` | Karışıklık matrisi, sınıf bazında doğruluk, yanlış sınıflanan örneklerin analizi | — | ✅ |
 
 ## Hafta 7–8 · H3: Hasar şiddeti ve saha testi (uyum ≥ %70, < 1 sn/görüntü)
 
