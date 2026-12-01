@@ -42,7 +42,7 @@ Durum: ⬜ bekliyor · 🟨 sürüyor · ✅ bitti
 
 | # | Branch | Ne yapılacak | Ders | Durum |
 |---|--------|--------------|------|-------|
-| 16 | `feature/cukur-tespiti` | Koyu kapalı bölgeler, delik doldurma, elipse benzerlik, iç doku; RDD2022 D40 recall | ders10, 11 | ⬜ |
+| 16 | `feature/cukur-tespiti` | Koyu kapalı bölgeler, delik doldurma, doluluk, çevreye göre koyuluk; RDD2022 D40 recall | ders10, 11 | ✅ |
 
 ## Hafta 10+ · Teslim
 
