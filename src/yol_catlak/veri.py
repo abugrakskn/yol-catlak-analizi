@@ -17,6 +17,26 @@ def cfd_adlari(kume: str) -> list[str]:
     return dosya.read_text(encoding="utf-8").split()
 
 
+RDD = KOK / "data" / "rdd2022"
+
+
+def rdd_bolgeleri(kume: str | None = None, siniflar=("boyuna", "enine", "timsah")) -> list[dict]:
+    """RDD2022 kırpılmış bölgelerinin listesi (bolgeler.csv). kume: 'val', 'test' ya da None."""
+    import csv
+
+    dosya = RDD / "bolgeler.csv"
+    if not dosya.exists():
+        raise FileNotFoundError(f"{dosya} yok. Önce scripts/rdd2022_hazirla.py çalıştırın.")
+    with open(dosya, encoding="utf-8") as f:
+        satirlar = list(csv.DictReader(f))
+    return [s for s in satirlar if s["sinif"] in siniflar and (kume is None or s["kume"] == kume)]
+
+
+def rdd_oku(bolge: dict) -> np.ndarray:
+    """Bir RDD2022 bölgesinin kırpılmış BGR görüntüsünü okur."""
+    return cv2.imread(str(RDD / "bolgeler" / bolge["sinif"] / f"{bolge['ad']}.jpg"))
+
+
 def cfd_oku(ad: str) -> tuple[np.ndarray, np.ndarray]:
     """Bir CFD örneğini (BGR görüntü, bool maske) olarak okur. Maskede True = çatlak."""
     img = cv2.imread(str(CFD / "images" / f"{ad}.jpg"))
